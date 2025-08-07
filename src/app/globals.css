@@ -1,26 +1,120 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  --background: #1C2526; /* Similar Black, tượng trưng dark */
+  --foreground: #FFF; /* White, text sáng */
+  --card: #F5F5F5; /* Similar White */
+  --card-foreground: #FF2222; /* Similar Red 2, sáng hơn để nổi bật */
+  --popover: #F5F5F5; /* Similar White */
+  --popover-foreground: #1C2526; /* Similar Black */
+  --primary: #E50000; /* Red chủ đạo */
+  --primary-foreground: #FFF; /* White */
+  --secondary: #FF9999; /* Red Shade */
+  --secondary-foreground: #1C2526; /* Similar Black */
+  --muted: #FFDDDD; /* Similar Red 5 */
+  --muted-foreground: #A0A0A0; /* Similar Grey 1 */
+  --accent: #FF4444; /* Similar Red 3 */
+  --accent-foreground: #FFF; /* White */
+  --destructive: #D40000; /* Similar Red 1 */
+  --border: #B3B3B3; /* Grey Shade */
+  --input: #F4F4F5; /* Similar Grey 7 */
+  --ring: #E50000; /* Red */
+  --chart-1: #E50000; /* Red */
+  --chart-2: #FF2222; /* Similar Red 2 */
+  --chart-3: #FF9999; /* Red Shade */
+  --chart-4: #FFCCCC; /* Red Shade */
+  --chart-5: #FFF5E5; /* Red Shade */
+  --sidebar: #F5F5F5; /* Similar White */
+  --sidebar-foreground: #1C2526; /* Similar Black */
+  --sidebar-primary: #E50000; /* Red */
+  --sidebar-primary-foreground: #FFF; /* White */
+  --sidebar-accent: #FF4444; /* Similar Red 3 */
+  --sidebar-accent-foreground: #FFF; /* White */
+  --sidebar-border: #B3B3B3; /* Grey Shade */
+  --sidebar-ring: #E50000; /* Red */
+}
+
+.dark {
+  --background: #1C2526; /* Similar Black, tượng trưng dark */
+  --foreground: #FFF; /* White, text sáng */
+  --card: #141414; /* Black Shade */
+  --card-foreground: #00B7EB; /* Blue sáng, điểm nhấn text */
+  --popover: #141414; /* Black Shade */
+  --popover-foreground: #FFF; /* White */
+  --primary: #0000FF; /* Blue đậm */
+  --primary-foreground: #FFF; /* White */
+  --secondary: #00A3D9; /* Blue nhạt */
+  --secondary-foreground: #FFF; /* White */
+  --muted: #2C2C2C; /* Similar Black 5 */
+  --muted-foreground: #A0A0A0; /* Similar Grey 1 */
+  --accent: #00C4FF; /* Blue sáng */
+  --accent-foreground: #FFF; /* White */
+  --destructive: #D40000; /* Similar Red 1, giữ red cho destructive */
+  --border: #dfd1d1; /* Grey Shade */
+  --input: #3A3A3A; /* Similar Black 6 */
+  --ring: #0000FF; /* Blue */
+  --chart-1: #0000FF; /* Blue */
+  --chart-2: #00A3D9; /* Blue nhạt */
+  --chart-3: #00C4FF; /* Blue sáng */
+  --chart-4: #99E6FF; /* Blue rất nhạt */
+  --chart-5: #E6F7FF; /* Blue cực nhạt */
+  --sidebar: #141414; /* Black Shade */
+  --sidebar-foreground: #FFF; /* White */
+  --sidebar-primary: #0000FF; /* Blue */
+  --sidebar-primary-foreground: #FFF; /* White */
+  --sidebar-accent: #00C4FF; /* Blue sáng */
+  --sidebar-accent-foreground: #FFF; /* White */
+  --sidebar-border: #515151; /* Similar Black 8 */
+  --sidebar-ring: #0000FF; /* Blue */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans; /* Áp dụng font Lato cho body */
+  }
 }
